@@ -20,7 +20,7 @@ class Migration(migrations.Migration):
                 ('phone_number', models.CharField(max_length=20, verbose_name='Номер телефона')),
                 ('address', models.CharField(max_length=200, verbose_name='Адрес')),
                 ('hobby', models.CharField(max_length=100, verbose_name='Хобби')),
-                ('professon', models.CharField(max_length=100, verbose_name='Профессия')),
+                ('profession', models.CharField(max_length=100, verbose_name='Профессия')),
                 ('work', models.CharField(max_length=100, verbose_name='Работа')),
             ],
         ),

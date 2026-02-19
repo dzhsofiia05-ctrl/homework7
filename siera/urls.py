@@ -18,8 +18,13 @@ from django.contrib import admin
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
+from base.views import dark, blog_post_dark
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', dark, name = "index-page"),
+    path('blog-post-dark/', blog_post_dark, name = "blog-post-dark-page"),
+
+
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

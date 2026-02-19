@@ -31,7 +31,7 @@
     <!-- Modernizr JS File -->
     <script src="{% static 'js/modernizr.min.js' %}"></script>
   </head>
-  <body class="dark home-page">
+  <body class="dark-index-page">
     <!-- Live Style Switcher Starts - demo only -->
     <div id="switcher" class="">
       <div class="content-switcher">
@@ -133,85 +133,7 @@
     </div>
     <!-- PRELOADER ENDS -->
     <!-- Header Starts -->
-    <header class="header" id="navbar-collapse-toggle">
-      <!-- Fixed Navigation Starts -->
-      <ul id="desktop-nav" class="icon-menu d-none d-lg-block">
-        <li class="icon-box desktop-nav-element active">
-          <i class="fa fa-home"></i>
-          <div>
-            <h2>Home</h2>
-          </div>
-        </li>
-        <li class="icon-box desktop-nav-element">
-          <i class="fa fa-user"></i>
-          <div>
-            <h2>About</h2>
-          </div>
-        </li>
-        <li class="icon-box desktop-nav-element">
-          <i class="fa fa-briefcase"></i>
-          <div>
-            <h2>Portfolio</h2>
-          </div>
-        </li>
-        <li class="icon-box desktop-nav-element">
-          <i class="fa fa-envelope-open"></i>
-          <div>
-            <h2>Contact</h2>
-          </div>
-        </li>
-        <li class="icon-box desktop-nav-element">
-          <i class="fa fa-comments"></i>
-          <div>
-            <h2>Blog</h2>
-          </div>
-        </li>
-      </ul>
-      <!-- Fixed Navigation Ends -->
-      <!-- Mobile Menu Starts -->
-      <nav class="d-block d-lg-none">
-        <div class="inputmobile" id="inputmobile">
-          <div id="trigger-mobile" class="trigger-mobile">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <ul class="list-unstyled" id="mobile-nav">
-            <li class="mobile-nav-element home-link active">
-              <div>
-                <i class="fa fa-home"></i>
-                <span>Home</span>
-              </div>
-            </li>
-            <li class="mobile-nav-element">
-              <div>
-                <i class="fa fa-user"></i>
-                <span>About</span>
-              </div>
-            </li>
-            <li class="mobile-nav-element">
-              <div>
-                <i class="fa fa-folder-open"></i>
-                <span>Portfolio</span>
-              </div>
-            </li>
-            <li class="mobile-nav-element">
-              <div>
-                <i class="fa fa-envelope-open"></i>
-                <span>Contact</span>
-              </div>
-            </li>
-            <li class="mobile-nav-element">
-              <div>
-                <i class="fa fa-comments"></i>
-                <span>Blog</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </nav>
-      <!-- Mobile Menu Ends -->
-    </header>
+    {% include 'include/header.html' %}
     <!-- Header Ends -->
     <!-- Main Content Starts -->
     <div class="pages">
@@ -225,7 +147,7 @@
               <div class="col-12 col-lg-8 offset-lg-4 home-details text-left text-sm-center text-lg-left">
                 <div>
                   <img src="{% static 'img/img-mobile.jpg' %}" class="img-fluid main-img-mobile d-none d-sm-block d-lg-none" alt="my picture">
-                  <h1 class="text-uppercase poppins-font">I'm steve milner. <span>web designer</span>
+                  <h1 class="text-uppercase poppins-font">I'm {{ mybaseinfo.name }}. <span>{{ mybaseinfo.profession }}</span>
                   </h1>
                   <p class="open-sans-font">I'm a Tunisian based web designer & front‑end developer focused on crafting clean & user‑friendly experiences, I am passionate about building excellent software that improves the lives of those around me.</p>
                   <a id="link-about" class="button">
@@ -266,7 +188,7 @@
                       <ul class="about-list list-unstyled open-sans-font">
                         <li>
                           <span class="title">first name :</span>
-                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Steve</span>
+                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{{ mybaseinfo.name }}</span>
                         </li>
                         <li>
                           <span class="title">last name :</span>
@@ -281,8 +203,8 @@
                           <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Tunisian</span>
                         </li>
                         <li>
-                          <span class="title">Freelance :</span>
-                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Available</span>
+                          <span class="title">Profession :</span>
+                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{{ mybaseinfo.profession }}</span>
                         </li>
                       </ul>
                     </div>
@@ -290,23 +212,23 @@
                       <ul class="about-list list-unstyled open-sans-font">
                         <li>
                           <span class="title">Address :</span>
-                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Tunis</span>
+                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{{ mybaseinfo.address }}</span>
                         </li>
                         <li>
                           <span class="title">phone :</span>
-                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">+21621184010</span>
+                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{{ mybaseinfo.phone_number }}</span>
                         </li>
                         <li>
                           <span class="title">Email :</span>
-                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">you@mail.com</span>
+                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{{ mybaseinfo.email }}</span>
                         </li>
                         <li>
-                          <span class="title">Skype :</span>
-                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">steve.milner</span>
+                          <span class="title">Work :</span>
+                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{{ mybaseinfo.work }}</span>
                         </li>
                         <li>
-                          <span class="title">langages :</span>
-                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">French, English</span>
+                          <span class="title">Hobby :</span>
+                          <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{{ mybaseinfo.hobby }}</span>
                         </li>
                       </ul>
                     </div>
@@ -1084,14 +1006,14 @@
                 <div class="col-12 col-md-6 col-lg-6 col-xl-4 mb-30">
                   <article class="post-container">
                     <div class="post-thumb">
-                      <a href="blog-post-dark.html" class="d-block position-relative overflow-hidden">
+                      <a href="{% url 'blog-post-dark-page' %}" class="d-block position-relative overflow-hidden">
                         <img src="{% static 'img/blog/blog-post-1.jpg' %}" class="img-fluid" alt="Blog Post">
                       </a>
                     </div>
                     <div class="post-content">
                       <div class="entry-header">
                         <h3>
-                          <a href="blog-post-dark.html">How to Own Your Audience by Creating an Email List</a>
+                          <a href="{% url 'blog-post-dark-page' %}">How to Own Your Audience by Creating an Email List</a>
                         </h3>
                       </div>
                       <div class="entry-content open-sans-font">
@@ -1105,14 +1027,14 @@
                 <div class="col-12 col-md-6 col-lg-6 col-xl-4 mb-30">
                   <article class="post-container">
                     <div class="post-thumb">
-                      <a href="blog-post-dark.html" class="d-block position-relative overflow-hidden">
+                      <a href="{% url 'blog-post-dark-page' %}" class="d-block position-relative overflow-hidden">
                         <img src="{% static 'img/blog/blog-post-2.jpg' %}" class="img-fluid" alt="">
                       </a>
                     </div>
                     <div class="post-content">
                       <div class="entry-header">
                         <h3>
-                          <a href="blog-post-dark.html">Top 10 Toolkits for Deep Learning in 2020</a>
+                          <a href="{% url 'blog-post-dark-page' %}">Top 10 Toolkits for Deep Learning in 2020</a>
                         </h3>
                       </div>
                       <div class="entry-content open-sans-font">
@@ -1126,14 +1048,14 @@
                 <div class="col-12 col-md-6 col-lg-6 col-xl-4 mb-30">
                   <article class="post-container">
                     <div class="post-thumb">
-                      <a href="blog-post-dark.html" class="d-block position-relative overflow-hidden">
+                      <a href="{% url 'blog-post-dark-page' %}" class="d-block position-relative overflow-hidden">
                         <img src="{% static 'img/blog/blog-post-3.jpg' %}" class="img-fluid" alt="">
                       </a>
                     </div>
                     <div class="post-content">
                       <div class="entry-header">
                         <h3>
-                          <a href="blog-post-dark.html">Everything You Need to Know About Web Accessibility</a>
+                          <a href="{% url 'blog-post-dark-page' %}">Everything You Need to Know About Web Accessibility</a>
                         </h3>
                       </div>
                       <div class="entry-content open-sans-font">
@@ -1147,14 +1069,14 @@
                 <div class="col-12 col-md-6 col-lg-6 col-xl-4 mb-30">
                   <article class="post-container">
                     <div class="post-thumb">
-                      <a href="blog-post-dark.html" class="d-block position-relative overflow-hidden">
+                      <a href="{% url 'blog-post-dark-page' %}" class="d-block position-relative overflow-hidden">
                         <img src="{% static 'img/blog/blog-post-4.jpg' %}" class="img-fluid" alt="">
                       </a>
                     </div>
                     <div class="post-content">
                       <div class="entry-header">
                         <h3>
-                          <a href="blog-post-dark.html">How to Inject Humor & Comedy Into Your Brand</a>
+                          <a href="{% url 'blog-post-dark-page' %}">How to Inject Humor & Comedy Into Your Brand</a>
                         </h3>
                       </div>
                       <div class="entry-content open-sans-font">
@@ -1168,14 +1090,14 @@
                 <div class="col-12 col-md-6 col-lg-6 col-xl-4 mb-30">
                   <article class="post-container">
                     <div class="post-thumb">
-                      <a href="blog-post-dark.html" class="d-block position-relative overflow-hidden">
+                      <a href="{% url 'blog-post-dark-page' %}" class="d-block position-relative overflow-hidden">
                         <img src="{% static 'img/blog/blog-post-5.jpg' %}" class="img-fluid" alt="">
                       </a>
                     </div>
                     <div class="post-content">
                       <div class="entry-header">
                         <h3>
-                          <a href="blog-post-dark.html">Women in Web Design: How To Achieve Success</a>
+                          <a href="{% url 'blog-post-dark-page' %}">Women in Web Design: How To Achieve Success</a>
                         </h3>
                       </div>
                       <div class="entry-content open-sans-font">
@@ -1189,14 +1111,14 @@
                 <div class="col-12 col-md-6 col-lg-6 col-xl-4 mb-30">
                   <article class="post-container">
                     <div class="post-thumb">
-                      <a href="blog-post-dark.html" class="d-block position-relative overflow-hidden">
+                      <a href="{% url 'blog-post-dark-page' %}" class="d-block position-relative overflow-hidden">
                         <img src="{% static 'img/blog/blog-post-6.jpg' %}" class="img-fluid" alt="">
                       </a>
                     </div>
                     <div class="post-content">
                       <div class="entry-header">
                         <h3>
-                          <a href="blog-post-dark.html">Evergreen versus topical content: An overview</a>
+                          <a href="{% url 'blog-post-dark-page' %}">Evergreen versus topical content: An overview</a>
                         </h3>
                       </div>
                       <div class="entry-content open-sans-font">
@@ -1235,18 +1157,20 @@
       <!-- Blog Ends -->
     </div>
     <!-- Main Content Ends -->
+    {% include 'include/footer.html' %}
     <!-- Template JS Files -->
     <script src="{% static 'js/jquery-3.7.1.min.js' %}"></script>
-    <script src="{% static 'js/styleswitcher.js' %}"></script>
-    <script src="{% static 'js/imagesloaded.pkgd.min.js' %}"></script>
-    <script src="{% static 'js/masonry.pkgd.min.js' %}"></script>
+    <script src="{% static 'js/popper.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.js' %}"></script>
     <script src="{% static 'js/classie.js' %}"></script>
-    <script src="{% static 'js/main.js' %}"></script>
     <script src="{% static 'js/cbpGridGallery.js' %}"></script>
     <script src="{% static 'js/jquery.hoverdir.js' %}"></script>
-	<script src="{% static 'js/bootstrap.js' %}"></script>
-	<script src="{% static 'js/popper.min.js' %}"></script>
+    <script src="{% static 'js/modernizr.min.js' %}"></script>
+    <script src="{% static 'js/masonry.pkgd.min.js' %}"></script>
+    <script src="{% static 'js/imagesloaded.pkgd.min.js' %}"></script>
     <script src="{% static 'js/menu.js' %}"></script>
     <script src="{% static 'js/custom.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/styleswitcher.js' %}"></script>
   </body>
 </html>
